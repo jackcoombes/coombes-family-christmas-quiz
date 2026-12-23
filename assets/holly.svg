@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 82">
+ <defs>
+   <g id="leaf">
+     <path fill="#2d966c" d="M77 50Q65 34 71 16Q49 25 42 5Q29 19 3 7Q21 24 12 39Q34 36 33 55Q51 44 77 50Z"/>
+     <path fill="#66be88" d="M77 50Q65 34 71 16Q49 25 42 5Q29 19 3 7Q49 29 77 50Z"/>
+     <path fill="none" stroke="#185751" stroke-width="2" stroke-linecap="round" d="M77 50Q47 28 19 16M40 27L38 19M47 31L32 31M59 39L60 31"/>
+   </g>
+   <g id="berry">
+     <circle r="13" cy="2" fill="#9b2336"/><circle r="12" fill="#f34842"/>
+     <ellipse rx="4.3" ry="3" cx="-2" cy="-6" transform="rotate(-29)" fill="#ffb393"/>
+   </g>
+ </defs>
+ <use href="#leaf"/><use href="#leaf" transform="translate(160 0) scale(-1 1)"/>
+ <use href="#berry" x="67" y="47"/><use href="#berry" x="93" y="45"/><use href="#berry" x="81" y="64"/>
+</svg>

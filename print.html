@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team answer sheet | Coombes Family Christmas Quiz</title>
+  <link rel="icon" href="assets/holly.svg">
+  <script src="quiz.js"></script>
+  <style>
+    @font-face{font-family:Swash;src:url("assets/berkshire.woff2") format("woff2")}
+    @font-face{font-family:DM;src:url("assets/dm-sans.woff2") format("woff2");font-weight:100 1000}
+    * {box-sizing:border-box}
+    body {background:#eceff6;color:#142244;margin:0;font:11pt DM,sans-serif}
+    nav,main {width:210mm;margin:0 auto}
+    nav {display:flex;justify-content:space-between;align-items:center;padding:16px 0;font-weight:bold}
+    button {background:#ad2630;color:white;border:0;padding:10px 20px;border-radius:35px;font:inherit;cursor:pointer}
+    a {color:inherit}
+    main {background:white;padding:11mm 14mm;box-shadow:0 2px 20px #14224425;margin-bottom:14mm}
+    header {display:flex;align-items:center;gap:4mm}
+    img {width:24mm}
+    h1 {margin:0;font:normal 23pt Swash,serif}
+    .info {display:flex;align-items:center;gap:4mm;margin:4mm 0 1mm;font-weight:bold}
+    .blank {flex:1;border-bottom:.3mm solid #7b8594;height:6mm}
+    section {margin-top:4.3mm}
+    h2 {font:800 12.5pt DM,sans-serif;margin:0;display:flex;align-items:baseline;gap:3mm;color:#125246}
+    h2 small {font:800 9pt DM,sans-serif;color:#ae2734;letter-spacing:1.5px;text-transform:uppercase}
+    .count {margin-left:auto;color:#263a54;font-size:10pt}
+    ol {list-style:none;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3, 11.7mm);grid-auto-flow:column;padding:0;margin:0;column-gap:8mm}
+    li {display:flex;gap:2mm;align-items:flex-end;padding-bottom:1.25mm;border-bottom:.23mm solid #99a4b0}
+    li b {color:#40516b;font-size:10pt}
+    li span {color:#43536b;font-size:9.5pt}
+    footer {border-top:.6mm solid #125246;margin-top:6mm;padding-top:3mm;font-size:12pt;display:flex;justify-content:space-between}
+    .key ol {grid-template-columns:1fr;grid-template-rows:repeat(6,5.85mm);font-size:10.5pt}
+    .key li {padding-bottom:.4mm;border-bottom:.2mm solid #dde2e9}
+    .key footer {font-size:10.5pt;gap:5mm}
+    @media screen and (max-width:820px) {
+      nav,main {width:96%;padding:3vw}
+      main {padding-bottom:9vw}
+      h1 {font-size:5vw}
+      h2 {font-size:10pt}
+      img {width:15vw}
+      .key ol {grid-template-rows:repeat(6,auto)}
+      .key li {padding:4px 0}
+      .key li span {margin-left:auto}
+    }
+    @page {size:A4 portrait;margin:10mm 14mm}
+    @media print {
+      nav {display:none}
+      body,main {margin:0;padding:0;background:white;width:100%;box-shadow:none}
+    }
+  </style>
+</head>
+<body>
+  <nav><a href="index.html">Back to quiz</a><button onclick="window.print()">Print sheet</button></nav>
+  <main></main>
+  <script>
+    const key = new URLSearchParams(location.search).has('key');
+    if (key) document.title = 'Host key | Coombes Family Christmas Quiz';
+    const main = document.querySelector('main');
+    if (key) main.classList.add('key');
+    main.innerHTML = `
+      <header><img src="assets/holly.svg" alt=""><h1>Coombes Family Christmas Quiz</h1></header>
+      <div class="info">${key ? 'Host answer key &nbsp; · &nbsp; One point per question' : 'Team name <span class="blank"></span>'}</div>
+      ${rounds.map((round, r) => `
+        <section>
+          <h2><small>Round ${r+1}</small> ${round.title} ${key ? '' : '<span class="count">___ / 6</span>'}</h2>
+          <ol>${round.questions.map((item, q) => `<li><b>${q+1}</b>${key ? item.answer : ''}${key && item.accept ? ` <span>(also accept ${item.accept})</span>` : ''}</li>`).join('')}</ol>
+        </section>`).join('')}
+      <footer>${key ? `<b>Tie-breaker &nbsp; · &nbsp; ${tie.answer}</b> <span>Closest guess wins.</span>` :
+        `<b>Tie-breaker &nbsp; __________</b> <b>Total &nbsp; _____ / ${total}</b>`}</footer>`;
+  </script>
+</body>
+</html>
