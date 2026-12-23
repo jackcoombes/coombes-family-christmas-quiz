@@ -195,6 +195,9 @@ img.picture {
 .clue {color:var(--pale)}
 .slide.tune:not(.marking) .content {flex-direction:column;gap:3vh}
 .tune .btn.gold {min-width:11.2em}
+.tune-score {font-size:clamp(17px,min(1.7vw,3.2vh),40px);color:var(--pale);text-wrap:balance}
+.artist {font-size:clamp(24px,min(2.5vw,4.5vh),65px);font-weight:700;text-wrap:balance}
+.marking .tune-score {font-size:clamp(16px,min(1.5vw,2.8vh),38px)}
 .wave {display:flex;align-items:center;justify-content:space-between;width:min(40vw,78vh);height:12vh;margin-bottom:3vh}
 .wave i {width:1.3%;background:var(--gold);border-radius:20px;height:var(--height)}
 .playing .wave i {animation:pulse .75s var(--delay) ease-in-out infinite alternate}

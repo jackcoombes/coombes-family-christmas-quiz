@@ -21,17 +21,25 @@
     h1 {margin:0;font:normal 23pt Swash,serif}
     .info {display:flex;align-items:center;gap:4mm;margin:4mm 0 1mm;font-weight:bold}
     .blank {flex:1;border-bottom:.3mm solid #7b8594;height:6mm}
-    section {margin-top:4.3mm}
+    section {margin-top:3.3mm}
     h2 {font:800 12.5pt DM,sans-serif;margin:0;display:flex;align-items:baseline;gap:3mm;color:#125246}
     h2 small {font:800 9pt DM,sans-serif;color:#ae2734;letter-spacing:1.5px;text-transform:uppercase}
     .count {margin-left:auto;color:#263a54;font-size:10pt}
-    ol {list-style:none;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3, 11.7mm);grid-auto-flow:column;padding:0;margin:0;column-gap:8mm}
+    ol {list-style:none;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(var(--rows), 10.9mm);grid-auto-flow:column;padding:0;margin:0;column-gap:8mm}
     li {display:flex;gap:2mm;align-items:flex-end;padding-bottom:1.25mm;border-bottom:.23mm solid #99a4b0}
     li b {color:#40516b;font-size:10pt}
     li span {color:#43536b;font-size:9.5pt}
     footer {border-top:.6mm solid #125246;margin-top:6mm;padding-top:3mm;font-size:12pt;display:flex;justify-content:space-between}
-    .key ol {grid-template-columns:1fr;grid-template-rows:repeat(6,5.85mm);font-size:10.5pt}
+    .music-grid {display:grid;grid-template-columns:1fr 2.08fr;gap:5mm;margin-top:1.5mm}
+    .music-grid ol {grid-template-columns:1fr;grid-auto-rows:10.9mm;grid-template-rows:none;grid-auto-flow:row}
+    .music-grid h3 {color:#43536b;font-size:9pt;margin:0;line-height:1.4}
+    .music-grid .hit {display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+    li.hit {padding:0;border:0;align-items:stretch}
+    li.hit div {display:flex;gap:2mm;align-items:end;border-bottom:.23mm solid #99a4b0;padding-bottom:1.25mm}
+    .key ol {grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row;grid-auto-rows:5.65mm;font-size:10.5pt}
     .key li {padding-bottom:.4mm;border-bottom:.2mm solid #dde2e9}
+    .key .info {font-size:10pt}
+    .key .bonus {margin-left:auto;color:#125246;font-weight:700}
     .key footer {font-size:10.5pt;gap:5mm}
     @media screen and (max-width:820px) {
       nav,main {width:96%;padding:3vw}
@@ -39,9 +47,10 @@
       h1 {font-size:5vw}
       h2 {font-size:10pt}
       img {width:15vw}
-      .key ol {grid-template-rows:repeat(6,auto)}
+      .key ol {grid-auto-rows:auto}
       .key li {padding:4px 0}
       .key li span {margin-left:auto}
+      .music-grid {grid-template-columns:1fr}
     }
     @page {size:A4 portrait;margin:10mm 14mm}
     @media print {
@@ -58,16 +67,40 @@
     if (key) document.title = 'Host key | Coombes Family Christmas Quiz';
     const main = document.querySelector('main');
     if (key) main.classList.add('key');
+
+    function answerRows(round) {
+      const rows = Math.ceil(round.questions.length / 2);
+      if (round.type === 'tune' && !key) {
+        const carols = round.questions.filter(item => !item.artist);
+        const hits = round.questions.filter(item => item.artist);
+        return `<div class="music-grid">
+          <div><h3>Carol title · 1 pt</h3>
+            <ol>${carols.map((_, i) => `<li><b>${i+1}</b></li>`).join('')}</ol>
+          </div>
+          <div><h3 class="hit"><span>Hit title · 1 pt</span><span>Artist(s) · 1 pt</span></h3>
+            <ol>${hits.map((item, i) => `<li class="hit">
+              <div><b>${carols.length+i+1}</b></div><div>${item.duet ? '<span>Both</span>' : ''}</div>
+            </li>`).join('')}</ol>
+          </div>
+        </div>`;
+      }
+      return `<ol style="--rows:${rows}">${round.questions.map((item, q) => `
+        <li><b>${q+1}</b>${key ? item.answer : ''}
+          ${key && item.accept ? `<span>(also accept ${item.accept})</span>` : ''}
+          ${key && item.artist ? `<span class="bonus">+1 &nbsp; ${item.artist}${item.duet ? ' (both required)' : ''}</span>` : ''}
+        </li>`).join('')}</ol>`;
+    }
+
     main.innerHTML = `
       <header><img src="assets/holly.svg" alt=""><h1>Coombes Family Christmas Quiz</h1></header>
-      <div class="info">${key ? 'Host answer key &nbsp; · &nbsp; One point per question' : 'Team name <span class="blank"></span>'}</div>
+      <div class="info">${key ? `Host key &nbsp; · &nbsp; 1 point per question plus 1 per hit artist &nbsp; · &nbsp; ${totalPoints} points in total` : 'Team name <span class="blank"></span>'}</div>
       ${rounds.map((round, r) => `
         <section>
-          <h2><small>Round ${r+1}</small> ${round.title} ${key ? '' : '<span class="count">___ / 6</span>'}</h2>
-          <ol>${round.questions.map((item, q) => `<li><b>${q+1}</b>${key ? item.answer : ''}${key && item.accept ? ` <span>(also accept ${item.accept})</span>` : ''}</li>`).join('')}</ol>
+          <h2><small>Round ${r+1}</small> ${round.title} <span class="count">${key ? roundPoints(round) + ' pts' : '___ / ' + roundPoints(round)}</span></h2>
+          ${answerRows(round)}
         </section>`).join('')}
       <footer>${key ? `<b>Tie-breaker &nbsp; · &nbsp; ${tie.answer}</b> <span>Closest guess wins.</span>` :
-        `<b>Tie-breaker &nbsp; __________</b> <b>Total &nbsp; _____ / ${total}</b>`}</footer>`;
+        `<b>Tie-breaker &nbsp; __________</b> <b>Total &nbsp; _____ / ${totalPoints}</b>`}</footer>`;
   </script>
 </body>
 </html>

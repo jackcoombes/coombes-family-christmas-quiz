@@ -1,4 +1,4 @@
-// The complete quiz, in presentation order. Each question is worth one point.
+// Each question is worth one point. An "artist" field adds one bonus point.
 // YouTube start and end times are measured in seconds from the start of the video.
 const rounds = [
   {
@@ -21,26 +21,44 @@ const rounds = [
   },
   {
     title: 'Name That Tune', icon: 'music', type: 'tune',
-    intro: 'Listen to the bells and write down the song title. You can hear each tune as often as you like.',
+    intro: 'Five carols, then five hits. Win 15 points by naming all ten songs and the artists behind the five hits. For the duet, name both singers.',
     questions: [
-      { answer: 'Jingle Bells', video: '4YBGRGBj7_w', end: 38,
-        by: 'Super Simple Songs', bpm: 132,
-        notes: 'E E E:2 E E E:2 E G C D E:4 F F F F F E E E E D D E D:2 G:2' },
-      { answer: 'We Wish You a Merry Christmas', video: 'hNkvV4PR-q0', end: 32,
-        by: 'Super Simple Songs', bpm: 115,
-        notes: 'G C5 C5:.5 D5:.5 C5:.5 B:.5 A A A D5 D5:.5 E5:.5 D5:.5 C5:.5 B G G E5 E5:.5 F5:.5 E5:.5 D5:.5 C5 A G:.5 G:.5 A D5 B C5:3' },
       { answer: 'Silent Night', video: 'sme8N2pzRx8', end: 40,
         by: 'Pentatonix', bpm: 90,
         notes: 'G:1.5 A:.5 G E:3 G:1.5 A:.5 G E:3 D5:2 D5 B:3 C5:2 C5 G:3' },
-      { answer: 'Deck the Halls', accept: 'Deck the Hall', video: 'kORRidv-p0Y', end: 30,
-        by: 'Nat King Cole', bpm: 122,
-        notes: 'G:1.5 F:.5 E D C D E C D:.5 E:.5 F:.5 D:.5 E:1.5 D:.5 C B3 C:2' },
-      { answer: 'Joy to the World', video: 'yUXaagRUluU', end: 45,
-        by: 'One Voice Children’s Choir', bpm: 112,
-        notes: 'C5:2 B:1.5 A:.5 G:3 F E:2 D:2 C:3 G A:3 A B:3 B C5:4' },
+      { answer: 'Away in a Manger', video: 'sOinJuhtjrE', end: 38,
+        by: 'King’s College Choir, Cambridge', bpm: 98,
+        notes: 'G3 C:1.5 C:.5 D:.5 E:.5 C C E:.5 F:.5 G G A F D E F:1.5 F:.5 G E E C:.5 E:.5 D A3 C B3:2' },
+      { answer: 'Hark! The Herald Angels Sing', video: '9Bwn0k0k8xI', end: 44,
+        by: 'King’s College Choir, Cambridge', bpm: 104,
+        notes: 'G3 C C:1.5 B3:.5 C E E D:2 G G G:1.5 F:.5 E D E:3' },
       { answer: 'O Come, All Ye Faithful', accept: 'Adeste Fideles', video: 'HErO89bEl8g', end: 54,
         by: 'King’s College Choir, Cambridge', bpm: 112,
         notes: 'G G:2 D G A:2 D:2 B A B C5 B:2 A G G:2 F# E F# G A B F#:2 E D:3' },
+      { answer: 'God Rest Ye Merry, Gentlemen', accept: 'God Rest You Merry, Gentlemen',
+        video: 'ku7ohU1IGls', end: 36, by: 'Pentatonix', bpm: 138,
+        notes: 'A A E5 E5 D5 C5 B A G A B C5 D5 E5:2 A A E5 E5 D5 C5 B A G A B C5 D5 E5:2' },
+
+      { answer: 'Driving Home for Christmas', artist: 'Chris Rea',
+        video: 'uSjq7x67kzM', end: 40, bpm: 90,
+        notes: 'D5:.5 D5:1.5 C5:.5 D5:1.5 E5:.5 E5:1.5 D5:2 -:.5 E5:.5 E5:.5 D5:.5 C5:.5 D5:1.5 D5:.5 C5:2',
+        backing: 'C3+G3+E C G3 C C3+G3+E C G3 C F3+A3+C F A3 C F3+A3+C:2' },
+      { answer: 'Santa Tell Me', artist: 'Ariana Grande',
+        video: 'nlR0MkrRklg', end: 44, bpm: 96,
+        notes: 'B:.5 D5:.5 E5:.5 G5 E5:.5 B:.5 D5:.25 E5:.25 B:.5 A:.5 G:.5 B:.5 D5:.5 B:.5 D5:.5 B:.5 A:.5 A:.5 G:.5 D:.5 G:.5 F#:.5 G:.5 F#:.25 G:.75',
+        backing: 'C3+G3+E:2 D3+A3+F#:2 B3+D+G:2 E3+B3+G:2 C3+G3+E:2 D3+A3+F#:2 G3+B3+D:1' },
+      { answer: 'Merry Christmas', artist: 'Ed Sheeran & Elton John', duet: true,
+        video: 'Q_yuO8UNGmY', end: 40, bpm: 112,
+        notes: 'G:.5 C5:.5 E5:2 D5:.5 C5:.5 B:.5 A:1.5 B:.5 C5:1.5 F:.5 A:.5 C5:2 B:.5 A:.5 G:.5 F:.5 C5 C5:.5 B:.5 C5:2',
+        backing: 'C3+G3 E G3 E A3+C E A3 E F3+C A3 C A3 G3+D B3 D C3+G3+E:2' },
+      { answer: 'Underneath the Tree', artist: 'Kelly Clarkson',
+        video: 'EM2Fnp_qnE8', end: 45, bpm: 154,
+        notes: 'A G A:.5 B:.5 A G:3 A:.5 A:.5 G E:.5 E:.5 G A:.5 B:.5 A G:2',
+        backing: 'C3+G3 E G3 E C3+G3 E G3 E A3+E C E C A3+E C E C' },
+      { answer: 'Christmas Lights', artist: 'Coldplay',
+        video: 'z1rYmzQ8C9Q', end: 40, bpm: 120,
+        notes: 'G:.25 A:.25 B:.5 G3 D+G - G:.25 A:.25 B:.5 G3 D+G - G:.25 A:.25 B:.5 G3 D+G G:.25 A:.75 D:.5 G:.5 D5:.5 B:.5 A:.5 G:.5 D:2',
+        backing: '- G2+D3:4 G2+D3:4 G2+D3:2 C3+E:2 D3+A3:4' },
     ],
   },
   {
@@ -106,6 +124,8 @@ const rounds = [
 ];
 
 const total = rounds.reduce((sum, round) => sum + round.questions.length, 0);
+const roundPoints = round => round.questions.reduce((sum, item) => sum + (item.artist ? 2 : 1), 0);
+const totalPoints = rounds.reduce((sum, round) => sum + roundPoints(round), 0);
 const tie = {
   ask: 'If you got every gift in all 12 verses of The Twelve Days of Christmas, including the repeats, how many gifts would you have?',
   answer: '364 gifts',

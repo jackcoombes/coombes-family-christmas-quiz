@@ -83,8 +83,16 @@ function intro(round, r) {
 
 function questionText(round, item) {
   if (round.type === 'picture') return 'Which Christmas film is this?';
-  if (round.type === 'tune') return 'Can you name this tune?';
+  if (round.type === 'tune') {
+    if (!item.artist) return 'Can you name this carol?';
+    return item.duet ? 'Name the song and both singers' : 'Name the song and artist';
+  }
   return item.ask;
+}
+
+function tuneScore(item) {
+  if (!item.artist) return '1 point for the title';
+  return '1 point for the title · 1 for ' + (item.duet ? 'both singers' : 'the artist');
 }
 
 function watchUrl(item) {
@@ -95,7 +103,7 @@ function player(item) {
   const begin = item.start || 0;
   const params = new URLSearchParams({ start: begin, end: item.end, rel: 0, playsinline: 1, autoplay: 1 });
   return `<div class="player">
-    <iframe title="${item.by}" src="https://www.youtube-nocookie.com/embed/${item.video}?${params}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    <iframe title="${item.artist || item.by}" src="https://www.youtube-nocookie.com/embed/${item.video}?${params}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
     <div class="under">
       <button data-action="replay" class="text-btn">${icon('play')} Replay clip</button>
       <a href="${watchUrl(item)}" target="_blank" rel="noopener">Open YouTube ${icon('out')}</a>
@@ -118,7 +126,7 @@ function media(round, item, marking) {
        <p class="local">For video on this screen, use the hosted site or launch Start Quiz.cmd.</p>` :
       `<button class="btn gold" data-action="replay">${icon('play')} ${marking ? 'Play on YouTube' : 'Play clip'}</button>`;
     return `<div id="clip" class="clip">
-      <span class="track">${icon('music')} ${item.by}</span>
+      <span class="track">${icon('music')} ${item.by || 'Original recording'}</span>
       ${videoButton}
     </div>`;
   }
@@ -139,9 +147,12 @@ function question(round, r, q, marking) {
     <div class="content">
       <div class="copy">
         ${label(counter)}
-        ${marking ? `<p class="prompt">${item.ask || (round.type === 'tune' ? 'Name that tune' : 'Name the film')}</p>
-          <h1 class="answer">${item.answer}</h1>${item.accept ? `<p class="accept">Also accept ${item.accept}</p>` : ''}` :
+        ${marking ? `${round.type === 'tune' ? '' : `<p class="prompt">${item.ask || 'Name the film'}</p>`}
+          <h1 class="answer">${item.answer}</h1>
+          ${item.artist ? `<p class="artist">${item.artist}</p>` : ''}
+          ${item.accept ? `<p class="accept">Also accept ${item.accept}</p>` : ''}` :
           `<h1>${questionText(round, item)}</h1>`}
+        ${round.type === 'tune' ? `<p class="tune-score">${tuneScore(item)}</p>` : ''}
         ${extra ? `<button class="text-btn clue" data-action="clue">${icon('bulb')} ${item.hint ? 'Show hint' : 'No video? Show choices'}</button>` : ''}
       </div>
       ${media(round, item, marking)}
@@ -160,11 +171,11 @@ function endSlide(kind) {
     symbol = 'pen';
     kicker = 'All ' + total + ' questions complete';
     heading = 'Pens down!';
-    detail = 'Swap answer sheets. Give one point for each correct answer, then add up your score out of ' + total + '.';
+    detail = 'Swap sheets. Give one point per question, plus one for each correct artist in Round 2. For the duet, both names earn one point together. Total your score out of ' + totalPoints + '.';
     buttons = secondary('prev', 'Back', 'back') + primary('mark', 'Reveal answers');
   } else if (kind === 'results') {
     symbol = 'trophy';
-    kicker = 'Out of ' + total + ' points';
+    kicker = 'Out of ' + totalPoints + ' points';
     heading = 'Who won?';
     detail = 'Add up the five rounds and crown your Christmas champions. Level on points? There’s one last question.';
     buttons = secondary('prev', 'Back', 'back') + primary('next', 'Tie-breaker') + secondary('home', 'Finish', 'home');
@@ -214,7 +225,7 @@ function menu() {
   const list = rounds.map((round, r) => {
     const at = slides.findIndex(s => s.r === r && s.kind === target);
     return `<button class="round-link" data-go="${at}">
-        ${icon(round.icon)}<span><small>Round ${r + 1}</small>${round.title}</span>${icon('next')}
+        ${icon(round.icon)}<span><small>Round ${r + 1} · ${round.questions.length} questions · ${roundPoints(round)} points</small>${round.title}</span>${icon('next')}
       </button>`;
   });
   dialog(marking ? 'Marking rounds' : 'The rounds',
@@ -227,7 +238,8 @@ function menu() {
 
 function help() {
   dialog('How to play', `<div class="guide">
-    <p>Get into teams and grab a pen and paper. Write one answer for each question. There are ${rounds.length} rounds of six, with one point per answer.</p>
+    <p>Get into teams and grab a pen and paper. There are ${total} questions across ${rounds.length} rounds, worth ${totalPoints} points in all.</p>
+    <p>Score one point per question. In Round 2, score an extra point for naming the artist of each modern hit. For the duet, you need both names.</p>
     <p>Use the buttons or <kbd>←</kbd> <kbd>→</kbd> to move between questions. Select a dot to revisit a question. Use <kbd>F</kbd> for full screen.</p>
     <p>Turn up the TV for the two music rounds. The bells play locally. YouTube needs internet, with backup choices if a video won’t play.</p>
     <p>After the last question, swap sheets and select <strong>Reveal answers</strong>. There’s a tie-breaker if you need it.</p>
